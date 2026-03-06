@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scripture Spy — Dashboard</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg: #09090b;
+            --surface: #111113;
+            --surface-2: #18181b;
+            --surface-3: #27272a;
+            --border: rgba(255, 255, 255, 0.08);
+            --border-hover: rgba(255, 255, 255, 0.16);
+            --text: #fafafa;
+            --text-muted: #71717a;
+            --text-subtle: #3f3f46;
+            --blue: #3b82f6;
+            --blue-dim: rgba(59, 130, 246, .15);
+            --green: #22c55e;
+            --green-dim: rgba(34, 197, 94, .13);
+            --amber: #f59e0b;
+            --amber-dim: rgba(245, 158, 11, .13);
+            --violet: #8b5cf6;
+            --violet-dim: rgba(139, 92, 246, .13);
+            --red: #ef4444;
+            --red-dim: rgba(239, 68, 68, .13);
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+        }
+
+        /* ── SIDEBAR ── */
+        .sidebar {
+            width: 220px;
+            flex-shrink: 0;
+            border-right: 1px solid var(--border);
+            padding: 1.5rem 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            overflow-y: auto;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            padding: 0.4rem 0.6rem 1.4rem;
+        }
+
+        .logo-icon {
+            width: 28px;
+            height: 28px;
+            background: var(--blue);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            flex-shrink: 0;
+        }
+
+        .logo-text {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .logo-sub {
+            font-size: 0.65rem;
+            color: var(--text-muted);
+            letter-spacing: .06em;
+        }
+
+        .sidebar-sep {
+            font-size: 0.65rem;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            color: var(--text-subtle);
+            padding: 0.8rem 0.6rem 0.3rem;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            padding: 0.5rem 0.6rem;
+            border-radius: 6px;
+            font-size: 0.83rem;
+            color: var(--text-muted);
+            text-decoration: none;
+            cursor: pointer;
+            transition: background .15s, color .15s;
+            border: none;
+            background: transparent;
+            width: 100%;
+            text-align: left;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            background: var(--surface-2);
+            color: var(--text);
+        }
+
+        .sidebar-bottom {
+            margin-top: auto;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border);
+        }
+
+        /* ── MAIN ── */
+        .main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        /* ── TOPBAR ── */
+        .topbar {
+            display: flex;
+            align-items: center;
+            padding: 0.9rem 2rem;
+            border-bottom: 1px solid var(--border);
+            gap: 1rem;
+        }
+
+        .topbar h1 {
+            font-size: 0.95rem;
+            font-weight: 600;
+            flex: 1;
+        }
+
+        .provider-select {
+            background: var(--surface-2);
+            border: 1px solid var(--border);
+            border-radius: 7px;
+            color: var(--text);
+            padding: 0.4rem 0.8rem;
+            font-size: 0.82rem;
+            font-family: inherit;
+            cursor: pointer;
+            outline: none;
+            transition: border-color .15s;
+        }
+
+        .provider-select:focus {
+            border-color: var(--blue);
+        }
+
+        /* ── CONTENT ── */
+        .content {
+            padding: 1.8rem 2rem;
+            flex: 1;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        /* ── STAT CARDS ── */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+        }
+
+        .stat-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 1.2rem 1.4rem;
+            transition: border-color .2s;
+        }
+
+        .stat-card:hover {
+            border-color: var(--border-hover);
+        }
+
+        .stat-label {
+            font-size: 0.72rem;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-val {
+            font-size: 2rem;
+            font-weight: 700;
+            line-height: 1;
+        }
+
+        .stat-bar-wrap {
+            height: 3px;
+            background: var(--surface-3);
+            border-radius: 2px;
+            margin-top: 0.6rem;
+            overflow: hidden;
+        }
+
+        .stat-bar {
+            height: 100%;
+            border-radius: 2px;
+            transition: width .6s ease;
+        }
+
+        .c-blue {
+            color: var(--blue);
+        }
+
+        .c-green {
+            color: var(--green);
+        }
+
+        .c-amber {
+            color: var(--amber);
+        }
+
+        .c-violet {
+            color: var(--violet);
+        }
+
+        .bar-blue {
+            background: var(--blue);
+        }
+
+        .bar-green {
+            background: var(--green);
+        }
+
+        .bar-amber {
+            background: var(--amber);
+        }
+
+        /* ── SECTION LABEL ── */
+        .section-label {
+            font-size: 0.72rem;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .section-label::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--border);
+        }
+
+        /* ── ACTION CARDS ── */
+        .actions-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+        }
+
+        .action-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 1.4rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+            transition: border-color .2s, box-shadow .2s;
+        }
+
+        .action-card:hover {
+            border-color: var(--border-hover);
+            box-shadow: 0 4px 24px rgba(0, 0, 0, .4);
+        }
+
+        .action-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            font-size: 0.68rem;
+            font-weight: 500;
+            padding: 0.18rem 0.55rem;
+            border-radius: 20px;
+            letter-spacing: .04em;
+            width: fit-content;
+        }
+
+        .badge-blue {
+            background: var(--blue-dim);
+            color: var(--blue);
+            border: 1px solid rgba(59, 130, 246, .25);
+        }
+
+        .badge-green {
+            background: var(--green-dim);
+            color: var(--green);
+            border: 1px solid rgba(34, 197, 94, .25);
+        }
+
+        .badge-violet {
+            background: var(--violet-dim);
+            color: var(--violet);
+            border: 1px solid rgba(139, 92, 246, .25);
+        }
+
+        .badge-amber {
+            background: var(--amber-dim);
+            color: var(--amber);
+            border: 1px solid rgba(245, 158, 11, .25);
+        }
+
+        .action-title {
+            font-size: 0.92rem;
+            font-weight: 600;
+        }
+
+        .action-desc {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+            flex: 1;
+        }
+
+        /* ── BUTTONS ── */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.4rem;
+            padding: 0.55rem 1rem;
+            border-radius: 7px;
+            font-size: 0.82rem;
+            font-weight: 500;
+            font-family: inherit;
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: all .15s;
+            text-decoration: none;
+        }
+
+        .btn-blue {
+            background: var(--blue);
+            color: #fff;
+        }
+
+        .btn-blue:hover {
+            background: #2563eb;
+        }
+
+        .btn-ghost {
+            background: transparent;
+            color: var(--text-muted);
+            border-color: var(--border);
+        }
+
+        .btn-ghost:hover {
+            background: var(--surface-2);
+            color: var(--text);
+            border-color: var(--border-hover);
+        }
+
+        .btn-green {
+            background: var(--green-dim);
+            color: var(--green);
+            border-color: rgba(34, 197, 94, .3);
+        }
+
+        .btn-green:hover {
+            background: rgba(34, 197, 94, .22);
+        }
+
+        .btn-violet {
+            background: var(--violet-dim);
+            color: var(--violet);
+            border-color: rgba(139, 92, 246, .3);
+        }
+
+        .btn-violet:hover {
+            background: rgba(139, 92, 246, .22);
+        }
+
+        .btn:disabled {
+            opacity: .45;
+            pointer-events: none;
+        }
+
+        .spinner {
+            display: none;
+            width: 13px;
+            height: 13px;
+            border: 2px solid rgba(255, 255, 255, .2);
+            border-top-color: currentColor;
+            border-radius: 50%;
+            animation: spin .55s linear infinite;
+        }
+
+        .btn.loading .spinner {
+            display: block;
+        }
+
+        .btn.loading .btn-label {
+            opacity: .5;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* ── DOWNLOAD PANEL ── */
+        .download-panel {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 1.4rem;
+        }
+
+        .download-row {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .input-group {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .input-label {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .input-field {
+            background: var(--surface-2);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            color: var(--text);
+            padding: 0.4rem 0.7rem;
+            width: 80px;
+            font-size: 0.82rem;
+            font-family: 'JetBrains Mono', monospace;
+            outline: none;
+            transition: border-color .15s;
+        }
+
+        .input-field:focus {
+            border-color: var(--blue);
+        }
+
+        /* ── LOG ── */
+        .log-panel {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .log-header {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.2rem;
+            border-bottom: 1px solid var(--border);
+            font-size: 0.78rem;
+            color: var(--text-muted);
+        }
+
+        .log-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--green);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1
+            }
+
+            50% {
+                opacity: .3
+            }
+        }
+
+        .log-body {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.76rem;
+            line-height: 1.8;
+            padding: 0.8rem 1.2rem;
+            height: 180px;
+            overflow-y: auto;
+            color: #a1a1aa;
+        }
+
+        .log-body::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .log-body::-webkit-scrollbar-thumb {
+            background: var(--surface-3);
+            border-radius: 4px;
+        }
+
+        .log-info {
+            color: var(--blue);
+        }
+
+        .log-ok {
+            color: var(--green);
+        }
+
+        .log-err {
+            color: var(--red);
+        }
+
+        .log-ts {
+            color: var(--text-subtle);
+            margin-right: 0.75rem;
+        }
+
+        /* ── MODAL ── */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, .7);
+            backdrop-filter: blur(4px);
+            z-index: 200;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-overlay.open {
+            display: flex;
+        }
+
+        .modal {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 2rem;
+            min-width: 360px;
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+
+        .modal h3 {
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        .modal p {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        .modal-row {
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        .modal input[type="number"] {
+            background: var(--surface-2);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            color: var(--text);
+            padding: 0.5rem 0.7rem;
+            width: 100%;
+            font-size: 0.82rem;
+            font-family: 'JetBrains Mono', monospace;
+            outline: none;
+            transition: border-color .15s;
+        }
+
+        .modal input:focus {
+            border-color: var(--blue);
+        }
+
+        .modal label {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            display: block;
+            margin-bottom: 0.35rem;
+        }
+
+        .modal-footer {
+            display: flex;
+            gap: 0.6rem;
+            justify-content: flex-end;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="logo">
+            <div class="logo-icon">⊞</div>
+            <div>
+                <div class="logo-text">ScriptureSpy</div>
+                <div class="logo-sub">v2.0 · Multi-Source</div>
+            </div>
+        </div>
+
+        <span class="sidebar-sep">Navegação</span>
+        <button class="nav-link active">⊞ &nbsp;Dashboard</button>
+        <a class="nav-link" href="/mensagens/">📜 &nbsp;Mensagens</a>
+        <a class="nav-link" href="/providers/">🔌 &nbsp;Providers</a>
+        <a class="nav-link" href="/api/schema/swagger-ui/" target="_blank">⚡ &nbsp;Swagger UI</a>
+        <a class="nav-link" href="/admin/" target="_blank">⚙ &nbsp;Admin</a>
+
+        <div class="sidebar-bottom">
+            <span style="font-size:.7rem; color: var(--text-subtle);">Para adicionar novas fontes, registre um novo
+                Provider no Admin.</span>
+        </div>
+    </aside>
+
+    <!-- MAIN -->
+    <div class="main">
+        <!-- TOPBAR -->
+        <header class="topbar">
+            <h1>Painel de Controle</h1>
+            <select class="provider-select" id="providerSelect">
+                <option value="">— Selecione um Provider —</option>
+                {% for p in providers %}
+                <option value="{{ p.id }}">{{ p.name }}</option>
+                {% endfor %}
+            </select>
+            <script>
+                (function () {
+                    var def = "{{ default_provider_id }}";
+                    if (def) {
+                        var sel = document.getElementById('providerSelect');
+                        for (var i = 0; i < sel.options.length; i++) {
+                            if (sel.options[i].value === def) { sel.selectedIndex = i; break; }
+                        }
+                    }
+                })();
+            </script>
+        </header>
+
+        <!-- CONTENT -->
+        <div class="content">
+
+            <!-- STATS -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-label">Total indexado</div>
+                    <div class="stat-val c-blue">{{ total_messages }}</div>
+                    <div class="stat-bar-wrap">
+                        <div class="stat-bar bar-blue" style="width:100%"></div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Conteúdo capturado</div>
+                    <div class="stat-val c-green">{{ mapped_count }}</div>
+                    <div class="stat-bar-wrap">
+                        <div class="stat-bar bar-green" style="width:{{ mapped_pct }}%"></div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Pendentes</div>
+                    <div class="stat-val c-amber">{{ pending_count }}</div>
+                    <div class="stat-bar-wrap">
+                        <div class="stat-bar bar-amber"
+                            style="width:{% if total_messages %}{{ pending_count|floatformat:0 }}{% else %}0{% endif %}%">
+                        </div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Sincronizados (Holiric)</div>
+                    <div class="stat-val c-violet">{{ synced_count }}</div>
+                    <div class="stat-bar-wrap">
+                        <div class="stat-bar"
+                            style="background:var(--violet);width:{% if mapped_count %}{{ synced_count|floatformat:0 }}{% else %}0{% endif %}%">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SCRAPER ACTIONS -->
+            <div class="section-label">Scraping</div>
+            <div class="actions-grid">
+                <div class="action-card">
+                    <div class="action-badge badge-blue">Passo 1</div>
+                    <div class="action-title">Atualizar Índice</div>
+                    <div class="action-desc">Busca o catálogo completo de mensagens no Provider selecionado e registra
+                        os novos títulos no banco.</div>
+                    <button class="btn btn-blue" id="btn-index" onclick="scrapeIndex()">
+                        <div class="spinner"></div>
+                        <span class="btn-label">Executar</span>
+                    </button>
+                </div>
+                <div class="action-card">
+                    <div class="action-badge badge-green">Passo 2</div>
+                    <div class="action-title">Capturar Conteúdo</div>
+                    <div class="action-desc">Acessa cada mensagem pendente e extrai os parágrafos de texto completos do
+                        Provider selecionado.</div>
+                    <button class="btn btn-green" id="btn-content" onclick="scrapeContent()">
+                        <div class="spinner"></div>
+                        <span class="btn-label">Executar</span>
+                    </button>
+                </div>
+                <div class="action-card">
+                    <div class="action-badge badge-violet">Passo 3</div>
+                    <div class="action-title">Sync com Holiric</div>
+                    <div class="action-desc">Envia as mensagens mapeadas para o Holiric via API REST. Configure
+                        HOLIRIC_API_URL e HOLIRIC_API_KEY no .env.</div>
+                    <button class="btn btn-violet" id="btn-holiric" onclick="syncHoliric()">
+                        <div class="spinner"></div>
+                        <span class="btn-label">Sincronizar</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- DOWNLOAD SECTION -->
+            <div class="section-label">Downloads</div>
+            <div class="download-panel">
+                <div class="download-row">
+                    <div class="input-group">
+                        <span class="input-label">Palavras/estrofe</span>
+                        <input type="number" class="input-field" id="wordsInput" value="120" min="20" max="500">
+                    </div>
+                    <button class="btn btn-ghost" onclick="openDownloadModal()">
+                        📥 &nbsp;Download individual...
+                    </button>
+                    <button class="btn btn-ghost" onclick="downloadAll('json')">
+                        ⬇ &nbsp;Todos → JSON
+                    </button>
+                    <button class="btn btn-ghost" onclick="downloadAll('txt')">
+                        ⬇ &nbsp;Todos → TXT (ZIP)
+                    </button>
+                </div>
+                <p style="margin-top: 0.8rem; font-size: 0.76rem; color: var(--text-subtle);">
+                    O download "Todos → TXT (ZIP)" gera um arquivo .zip com um .txt por mensagem, com parágrafos
+                    divididos pelo número de palavras selecionado.
+                </p>
+            </div>
+
+            <!-- LOG -->
+            <div class="log-panel">
+                <div class="log-header">
+                    <div class="log-dot"></div>
+                    Log de atividade
+                </div>
+                <div class="log-body" id="log">
+                    <span class="log-ts">--:--:--</span><span class="log-info">Sistema pronto. Selecione um provider
+                        para começar.</span>
+                </div>
+            </div>
+
+        </div><!-- /content -->
+    </div><!-- /main -->
+
+    <!-- DOWNLOAD MODAL -->
+    <div class="modal-overlay" id="downloadModal">
+        <div class="modal">
+            <h3>Download de Mensagem</h3>
+            <p>Busque pelo título da mensagem e escolha o número de palavras por estrofe (somente para TXT).</p>
+
+            <!-- Autocomplete -->
+            <div>
+                <label for="msgSearch">Título da Mensagem</label>
+                <div style="position:relative;">
+                    <input type="text" id="msgSearch" placeholder="Digite para buscar..." autocomplete="off"
+                        oninput="onMsgSearch()"
+                        style="width:100%; background:var(--surface-2); border:1px solid var(--border);
+                               border-radius:6px; color:var(--text); padding:.5rem .7rem;
+                               font-size:.82rem; font-family:'Inter',sans-serif; outline:none; transition:border-color .15s;"
+                        onfocus="this.style.borderColor='var(--blue)'"
+                        onblur="setTimeout(()=>{ document.getElementById('msgDropdown').style.display='none'; }, 150)">
+                    <input type="hidden" id="selectedMsgId">
+                    <div id="msgDropdown" style="
+                        display:none; position:absolute; top:calc(100% + 4px); left:0; right:0;
+                        background:var(--surface-2); border:1px solid var(--border); border-radius:8px;
+                        z-index:300; max-height:260px; overflow-y:auto; box-shadow:0 8px 24px rgba(0,0,0,.5);">
+                    </div>
+                </div>
+                <div id="msgSelected" style="margin-top:.4rem; font-size:.72rem; color:var(--text-muted);"></div>
+            </div>
+
+            <div>
+                <label for="modalWords">Palavras por estrofe</label>
+                <input type="number" id="modalWords" value="120" min="20" max="500" style="width:100%; background:var(--surface-2); border:1px solid var(--border);
+                           border-radius:6px; color:var(--text); padding:.5rem .7rem;
+                           font-size:.82rem; font-family:'JetBrains Mono',monospace; outline:none;">
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-ghost" onclick="closeModal()">Cancelar</button>
+                <button class="btn btn-ghost" onclick="downloadSingle('json')">Baixar JSON</button>
+                <button class="btn btn-blue" onclick="downloadSingle('txt')">Baixar TXT</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function getProviderId() {
+            const sel = document.getElementById('providerSelect');
+            return sel.value;
+        }
+
+        function getWords() {
+            return document.getElementById('wordsInput').value || 120;
+        }
+
+        function addLog(msg, type = '') {
+            const logEl = document.getElementById('log');
+            const ts = new Date().toLocaleTimeString('pt-BR');
+            const div = document.createElement('div');
+            div.innerHTML = `<span class="log-ts">${ts}</span><span class="${type ? 'log-' + type : ''}">${msg}</span>`;
+            logEl.appendChild(div);
+            logEl.scrollTop = logEl.scrollHeight;
+        }
+
+        function setLoading(btnId, loading) {
+            const btn = document.getElementById(btnId);
+            btn.classList.toggle('loading', loading);
+            btn.disabled = loading;
+        }
+
+        async function postAction(url, payload) {
+            const res = await fetch(url, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRFToken': getCookie('csrftoken'),
+                },
+                body: JSON.stringify(payload),
+            });
+            return res.json();
+        }
+
+        async function scrapeIndex() {
+            const pid = getProviderId();
+            if (!pid) { addLog('Selecione um Provider antes de continuar.', 'err'); return; }
+            setLoading('btn-index', true);
+            addLog('Iniciando scraping do índice...', 'info');
+            try {
+                const data = await postAction('/api/messages/scrape-index/', { provider_id: pid });
+                addLog(`Índice atualizado: ${data.new_messages ?? data.error} novas mensagens.`, 'ok');
+                setTimeout(() => location.reload(), 2000);
+            } catch (e) {
+                addLog(`Erro: ${e.message}`, 'err');
+            } finally {
+                setLoading('btn-index', false);
+            }
+        }
+
+        async function scrapeContent() {
+            const pid = getProviderId();
+            if (!pid) { addLog('Selecione um Provider antes de continuar.', 'err'); return; }
+            setLoading('btn-content', true);
+            addLog('Iniciando extração de conteúdo...', 'info');
+            try {
+                const data = await postAction('/api/messages/scrape-content/', { provider_id: pid });
+                addLog(`Conteúdo capturado: ${data.processed_messages ?? data.error} mensagens.`, 'ok');
+                setTimeout(() => location.reload(), 2000);
+            } catch (e) {
+                addLog(`Erro: ${e.message}`, 'err');
+            } finally {
+                setLoading('btn-content', false);
+            }
+        }
+
+        async function syncHoliric() {
+            const pid = getProviderId();
+            setLoading('btn-holiric', true);
+            addLog('Sincronizando com Holiric...', 'info');
+            try {
+                const data = await postAction('/api/messages/sync-holiric/', {
+                    provider_id: pid || undefined,
+                    words: getWords(),
+                });
+                if (data.error) {
+                    addLog(`Erro: ${data.error}`, 'err');
+                } else {
+                    addLog(`Holiric sync: ${data.synced} enviadas, ${data.failed} falhas.`, 'ok');
+                }
+            } catch (e) {
+                addLog(`Erro: ${e.message}`, 'err');
+            } finally {
+                setLoading('btn-holiric', false);
+            }
+        }
+
+        function downloadAll(fmt) {
+            const pid = getProviderId();
+            const words = getWords();
+            const base = fmt === 'json'
+                ? `/api/messages/download/json/?provider_id=${pid}`
+                : `/api/messages/download/txt/?provider_id=${pid}&words=${words}`;
+            addLog(`Iniciando download (${fmt.toUpperCase()})...`, 'info');
+            window.location.href = base;
+        }
+
+        // ── Modal & Autocomplete ──────────────────────────────
+        function openDownloadModal() {
+            document.getElementById('downloadModal').classList.add('open');
+            document.getElementById('msgSearch').value = '';
+            document.getElementById('selectedMsgId').value = '';
+            document.getElementById('msgSelected').textContent = '';
+            document.getElementById('msgDropdown').style.display = 'none';
+            setTimeout(() => document.getElementById('msgSearch').focus(), 80);
+        }
+        function closeModal() {
+            document.getElementById('downloadModal').classList.remove('open');
+        }
+
+        let searchTimeout = null;
+        function onMsgSearch() {
+            clearTimeout(searchTimeout);
+            const q = document.getElementById('msgSearch').value.trim();
+            document.getElementById('selectedMsgId').value = '';
+            document.getElementById('msgSelected').textContent = '';
+            if (!q) { document.getElementById('msgDropdown').style.display = 'none'; return; }
+            searchTimeout = setTimeout(() => fetchMessages(q), 250);
+        }
+
+        async function fetchMessages(q) {
+            const dd = document.getElementById('msgDropdown');
+            dd.innerHTML = '<div style="padding:.6rem 1rem; color:var(--text-muted); font-size:.8rem;">Buscando...</div>';
+            dd.style.display = 'block';
+            try {
+                const res = await fetch(`/api/messages/?search=${encodeURIComponent(q)}&limit=8`);
+                const json = await res.json();
+                const items = json.results ?? json;
+                if (!items.length) {
+                    dd.innerHTML = '<div style="padding:.6rem 1rem; color:var(--text-muted); font-size:.8rem;">Nenhum resultado.</div>';
+                    return;
+                }
+                dd.innerHTML = items.slice(0, 8).map(m => `
+                    <div class="dd-item" data-id="${m.id}" data-title="${m.titulo.replace(/"/g, '&quot;')}"
+                        onclick="selectMessage(${m.id}, this.dataset.title)"
+                        style="padding:.55rem 1rem; cursor:pointer; font-size:.82rem; border-bottom:1px solid var(--border);
+                               display:flex; align-items:baseline; gap:.6rem; transition:background .1s; color:var(--text);"
+                        onmouseenter="this.style.background='var(--surface-3)'"
+                        onmouseleave="this.style.background='transparent'">
+                        <span style="color:var(--text-muted); font-family:'JetBrains Mono',monospace; font-size:.7rem;">#${m.id}</span>
+                        <span>${m.titulo}</span>
+                        ${m.data_pregacao ? `<span style="margin-left:auto; color:var(--text-subtle); font-size:.7rem;">${m.data_pregacao}</span>` : ''}
+                    </div>
+                `).join('');
+            } catch (e) {
+                dd.innerHTML = `<div style="padding:.6rem 1rem; color:var(--red); font-size:.8rem;">Erro: ${e.message}</div>`;
+            }
+        }
+
+        function selectMessage(id, title) {
+            document.getElementById('selectedMsgId').value = id;
+            document.getElementById('msgSearch').value = title;
+            document.getElementById('msgSelected').textContent = `Selecionado: #${id}`;
+            document.getElementById('msgDropdown').style.display = 'none';
+        }
+
+        function downloadSingle(fmt) {
+            const id = document.getElementById('selectedMsgId').value;
+            const words = document.getElementById('modalWords').value || 120;
+            if (!id) { alert('Selecione uma mensagem na busca acima.'); return; }
+            const url = fmt === 'json'
+                ? `/api/messages/${id}/download/json/`
+                : `/api/messages/${id}/download/txt/?words=${words}`;
+            addLog(`Download individual #${id} (${fmt.toUpperCase()})...`, 'info');
+            window.location.href = url;
+            closeModal();
+        }
+
+        function getCookie(name) {
+            const m = document.cookie.match('(^|;) ?' + name + '=([^;]*)(;|$)');
+            return m ? m[2] : '';
+        }
+
+        // close modal on overlay click
+        document.getElementById('downloadModal').addEventListener('click', function (e) {
+            if (e.target === this) closeModal();
+        });
+    </script>
+</body>
+
+</html>

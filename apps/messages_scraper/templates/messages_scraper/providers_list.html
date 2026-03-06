@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Providers — ScriptureSpy</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg: #09090b;
+            --surface: #111113;
+            --surface-2: #18181b;
+            --surface-3: #27272a;
+            --border: rgba(255, 255, 255, 0.08);
+            --text: #fafafa;
+            --text-muted: #71717a;
+            --text-subtle: #3f3f46;
+            --blue: #3b82f6;
+            --green: #22c55e;
+            --red: #ef4444;
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+        }
+
+        .sidebar {
+            width: 220px;
+            flex-shrink: 0;
+            border-right: 1px solid var(--border);
+            padding: 1.5rem 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: .25rem;
+            position: sticky;
+            top: 0;
+            height: 100vh;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: .6rem;
+            padding: .4rem .6rem 1.4rem;
+        }
+
+        .logo-icon {
+            width: 28px;
+            height: 28px;
+            background: var(--blue);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: .9rem;
+        }
+
+        .logo-text {
+            font-size: .9rem;
+            font-weight: 600;
+        }
+
+        .logo-sub {
+            font-size: .65rem;
+            color: var(--text-muted);
+            letter-spacing: .06em;
+        }
+
+        .sidebar-sep {
+            font-size: .65rem;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            color: var(--text-subtle);
+            padding: .8rem .6rem .3rem;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: .6rem;
+            padding: .5rem .6rem;
+            border-radius: 6px;
+            font-size: .83rem;
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: background .15s, color .15s;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            background: var(--surface-2);
+            color: var(--text);
+        }
+
+        .main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .topbar {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: .9rem 2rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .topbar h1 {
+            font-size: .95rem;
+            font-weight: 600;
+            flex: 1;
+        }
+
+        .content {
+            padding: 1.8rem 2rem;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1rem;
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 1.4rem;
+            display: flex;
+            flex-direction: column;
+            gap: .6rem;
+            transition: border-color .2s;
+        }
+
+        .card:hover {
+            border-color: rgba(255, 255, 255, .16);
+        }
+
+        .card-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .card-name {
+            font-size: .95rem;
+            font-weight: 600;
+        }
+
+        .badge {
+            display: inline-flex;
+            padding: .18rem .55rem;
+            border-radius: 20px;
+            font-size: .68rem;
+            font-weight: 500;
+        }
+
+        .badge-green {
+            background: rgba(34, 197, 94, .13);
+            color: var(--green);
+        }
+
+        .badge-red {
+            background: rgba(239, 68, 68, .13);
+            color: var(--red);
+        }
+
+        .card-url {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: .72rem;
+            color: var(--text-muted);
+            word-break: break-all;
+        }
+
+        .card-class {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: .72rem;
+            color: #818cf8;
+        }
+
+        .card-footer {
+            display: flex;
+            align-items: center;
+            gap: .5rem;
+            margin-top: .4rem;
+        }
+
+        .count {
+            font-size: .8rem;
+            color: var(--text-muted);
+        }
+
+        .count span {
+            color: var(--text);
+            font-weight: 600;
+        }
+
+        .link {
+            font-size: .78rem;
+            color: var(--blue);
+            text-decoration: none;
+            padding: .25rem .6rem;
+            border: 1px solid rgba(59, 130, 246, .25);
+            border-radius: 5px;
+            transition: background .12s;
+        }
+
+        .link:hover {
+            background: rgba(59, 130, 246, .12);
+        }
+
+        .empty {
+            padding: 3rem;
+            text-align: center;
+            color: var(--text-muted);
+        }
+    </style>
+</head>
+
+<body>
+    <aside class="sidebar">
+        <div class="logo">
+            <div class="logo-icon">⊞</div>
+            <div>
+                <div class="logo-text">ScriptureSpy</div>
+                <div class="logo-sub">v2.0 · Multi-Source</div>
+            </div>
+        </div>
+        <span class="sidebar-sep">Navegação</span>
+        <a class="nav-link" href="/">⊞ &nbsp;Dashboard</a>
+        <a class="nav-link" href="/mensagens/">📜 &nbsp;Mensagens</a>
+        <a class="nav-link active" href="/providers/">🔌 &nbsp;Providers</a>
+        <a class="nav-link" href="/api/schema/swagger-ui/" target="_blank">⚡ &nbsp;Swagger UI</a>
+        <a class="nav-link" href="/admin/" target="_blank">⚙ &nbsp;Admin</a>
+    </aside>
+
+    <div class="main">
+        <header class="topbar">
+            <h1>Providers de Scraper</h1>
+            <a class="link" href="/admin/messages_scraper/scraperprovider/add/" target="_blank">+ Novo Provider</a>
+        </header>
+        <div class="content">
+            {% if providers %}
+            <div class="grid">
+                {% for p in providers %}
+                <div class="card">
+                    <div class="card-top">
+                        <div class="card-name">{{ p.name }}</div>
+                        {% if p.is_active %}
+                        <span class="badge badge-green">Ativo</span>
+                        {% else %}
+                        <span class="badge badge-red">Inativo</span>
+                        {% endif %}
+                    </div>
+                    <div class="card-url">{{ p.base_url }}</div>
+                    <div class="card-class">{{ p.scraper_class }}</div>
+                    <div class="card-footer">
+                        <span class="count">Mensagens: <span>{{ p.messages.count }}</span></span>
+                        <a class="link" href="/mensagens/?provider={{ p.id }}">Ver mensagens</a>
+                        <a class="link" href="/admin/messages_scraper/scraperprovider/{{ p.id }}/change/"
+                            target="_blank">Editar</a>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="empty">Nenhum provider cadastrado. <a href="/admin/messages_scraper/scraperprovider/add/"
+                    style="color:var(--blue);">Clique aqui</a> para adicionar.</div>
+            {% endif %}
+        </div>
+    </div>
+</body>
+
+</html>
