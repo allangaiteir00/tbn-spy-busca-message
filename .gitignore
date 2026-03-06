@@ -1,0 +1,9 @@
+exports
+messages.db
+
+## arquivos de teste
+__pycache__
+
+## agents
+.agents
+.agents/*
